@@ -10,10 +10,13 @@ return {
         -- your configuration comes here
         -- for example
         enabled = true,  -- if you want to enable the plugin
-        message_template = "<author> • <date>", -- template for the blame message, check the Message template section for more options
-        date_format = "%r", -- template for the date, check Date format section for more options
-        virtual_text_column = 1,  -- virtual text start column, check Start virtual text at column section for more options
-        message_when_not_committed = '',
+        -- Keep blame information compact and focused on who changed the line
+        -- and when it was changed.
+        message_template = "  │ <author> · <date>",
+        date_format = "%r",
+        virtual_text_column = 80,
+        highlight_group = "Comment",
+        message_when_not_committed = "  │ uncommitted changes",
     },
     config = function(_, opts)
         require("gitblame").setup(opts)

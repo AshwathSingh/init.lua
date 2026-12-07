@@ -8,9 +8,30 @@ return {
     },
 
     config = function()
-        require('telescope').setup({})
+        require("telescope").setup({
+            defaults = {
+                winblend = 0,
+                borderchars = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
+                layout_strategy = "flex",
+                layout_config = {
+                    horizontal = { preview_width = 0.55 },
+                    vertical = { mirror = true },
+                },
+            },
+        })
 
-        local builtin = require('telescope.builtin')
+        for _, group in ipairs({
+            "TelescopeNormal",
+            "TelescopePromptNormal",
+            "TelescopeResultsNormal",
+            "TelescopePreviewNormal",
+        }) do
+            vim.api.nvim_set_hl(0, group, { bg = "none" })
+        end
+        vim.api.nvim_set_hl(0, "TelescopeBorder", { ctermfg = 8 })
+        vim.api.nvim_set_hl(0, "TelescopePromptBorder", { ctermfg = 3, cterm = { bold = true } })
+
+        local builtin = require("telescope.builtin")
         vim.keymap.set('n', '<leader>pf', builtin.find_files, {})
         vim.keymap.set('n', '<C-p>', builtin.git_files, {})
         vim.keymap.set('n', '<leader>pws', function()
@@ -27,4 +48,3 @@ return {
         vim.keymap.set('n', '<leader>vh', builtin.help_tags, {})
     end
 }
-

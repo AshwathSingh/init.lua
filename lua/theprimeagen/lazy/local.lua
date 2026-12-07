@@ -16,7 +16,16 @@ return {
 		end)
 
 		vim.keymap.set("n", "<C-e>", function()
-			harpoon.ui:toggle_quick_menu(harpoon:list())
+			harpoon.ui:toggle_quick_menu(harpoon:list(), {
+				border = "rounded",
+				title = " Harpoon ",
+				title_pos = "center",
+				height_in_lines = 10,
+				ui_width_ratio = 0.7,
+			})
+			if harpoon.ui.win_id then
+				vim.wo.winblend = 0
+			end
 		end)
 
 		vim.keymap.set("n", "<leader>1", function()

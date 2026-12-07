@@ -49,3 +49,8 @@ hi("TabLineFill", { link = "Normal" })
 hi("Underlined", { ctermfg = 4, cterm = { underline = true } })
 hi("Error", { ctermfg = 1, cterm = { reverse = true } })
 hi("Todo", { ctermfg = 3, cterm = { bold = true } })
+
+-- Keep picker selection visible without reversing the whole row's background.
+hi("TelescopeSelection", { cterm = { bold = true } })
+hi("TelescopeSelectionCaret", { ctermfg = 4, cterm = { bold = true } })
+hi("TelescopeMatching", { ctermfg = 6, cterm = { bold = true } })
